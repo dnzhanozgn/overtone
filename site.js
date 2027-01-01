@@ -17,41 +17,76 @@ if (!motion.matches && !location.hash && !window.scrollY && !document.hidden) {
   setTimeout(finishIntro, 2400);
 }
 
-// The English text is already in the HTML. No translations are fetched at runtime.
-const translations = [];
-for (const [data, attr] of [['tr',''], ['label','aria-label'], ['alt','alt']]) {
-  all('[data-' + data + ']').forEach(node => {
-    const en = attr ? node.getAttribute(attr) : node.textContent;
-    translations.push(tr => {
-      const copy = tr ? node.dataset[data] : en;
-      if (attr) node.setAttribute(attr, copy);
-      else node.textContent = copy;
-    });
-  });
-}
+// The English text is already in the HTML and is the key for every other language.
+// A language file is loaded only when it is needed, from this site.
+const picker = one('.languages select');
+const languages = [...picker.options].map(option => option.value);
+const texts = { en: {} };
 const titleEN = document.title;
 const description = one('meta[name="description"]');
 const descriptionEN = description.content;
 const guide = one('#guide');
 const guideEN = guide.href;
-function setLanguage(lang) {
-  const tr = lang === 'tr';
-  document.documentElement.lang = lang;
-  translations.forEach(update => update(tr));
-  document.title = tr ? 'Overtone Pilot — Ableton Live için ses mühendisin' : titleEN;
-  description.content = tr ? 'Ableton Live 11 ve 12 Suite için açık kaynaklı miks, mastering ve aranjman asistanı. Planı gör, onayla ve sonucu dinle.' : descriptionEN;
-  guide.href = guideEN + (tr ? '#türkçe' : '');
-  all('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+const updates = [];
+for (const [selector, attr] of [['[data-t]',''], ['[data-t-label]','aria-label'], ['[data-t-alt]','alt']]) {
+  all(selector).forEach(node => {
+    const en = attr ? node.getAttribute(attr) : node.textContent;
+    updates.push(text => {
+      const copy = text[en] || en;
+      if (attr) node.setAttribute(attr, copy);
+      else node.textContent = copy;
+    });
+  });
 }
-if (new URLSearchParams(location.search).get('lang') === 'tr') setLanguage('tr');
-all('[data-lang]').forEach(b => b.addEventListener('click', () => {
-  setLanguage(b.dataset.lang);
+let wanted = 'en';
+function showLanguage(lang) {
+  const text = texts[lang];
+  document.documentElement.lang = lang;
+  updates.forEach(update => update(text));
+  document.title = text[titleEN] || titleEN;
+  description.content = text[descriptionEN] || descriptionEN;
+  guide.href = guideEN + (lang === 'tr' ? '#türkçe' : '');
+  picker.value = lang;
+  one('.languages span').textContent = lang.slice(0, 2).toUpperCase();
+}
+// Called by the files in lang/.
+window.overtoneText = (lang, text) => {
+  texts[lang] = text;
+  if (lang === wanted) showLanguage(lang);
+};
+function setLanguage(lang) {
+  wanted = lang;
+  if (texts[lang]) return showLanguage(lang);
+  const script = document.createElement('script');
+  script.src = './lang/' + lang + '.js';
+  script.onerror = () => {
+    script.remove();
+    if (lang === wanted) picker.value = wanted = document.documentElement.lang;
+  };
+  document.head.append(script);
+}
+// The address decides first, then the browser's own languages.
+function firstLanguage() {
+  const asked = new URLSearchParams(location.search).get('lang');
+  if (languages.includes(asked)) return asked;
+  for (const tag of navigator.languages || []) {
+    if (/^zh-(tw|hk|mo|hant)/i.test(tag)) continue;
+    const match = languages.find(lang => lang.slice(0, 2) === tag.slice(0, 2).toLowerCase());
+    if (match) return match;
+  }
+  return 'en';
+}
+picker.value = 'en';
+const first = firstLanguage();
+if (first !== 'en') setLanguage(first);
+picker.addEventListener('change', () => {
+  const lang = picker.value;
+  setLanguage(lang);
   const url = new URL(location.href);
-  if (b.dataset.lang === 'tr') url.searchParams.set('lang', 'tr');
-  else url.searchParams.delete('lang');
+  url.searchParams.set('lang', lang);
   // File URLs can disallow changing the query string. Translation still works.
   if (location.protocol !== 'file:') history.replaceState(null, '', url);
-}));
+});
 
 const menu = one('.menu');
 const nav = one('#navigation');
