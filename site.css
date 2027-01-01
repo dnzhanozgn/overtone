@@ -91,6 +91,7 @@ h1 {
 h1 span { display: block }
 .lede { max-width: 36em; color: #bebebe; font-size: clamp(1.1rem, 1.52vw, 1.41rem); line-height: 1.49; letter-spacing: -.017em; margin-top: clamp(1.35rem, 3.05vh, 2rem); text-wrap: balance }
 .actions { display: flex; justify-content: center; align-items: center; gap: .88rem; margin-top: clamp(1.9rem, 4.25vh, 2.8rem) }
+.get { margin-top: 1.15rem; color: var(--fine); font-size: .94rem }
 .button {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .82rem;
   min-height: 3.38rem; padding: .83rem 1.84rem; border-radius: 4rem; font-weight: 500; font-size: 1rem;
@@ -171,7 +172,8 @@ figcaption { margin-top: 1rem }
 .stats dt { color: var(--muted); font-size: 1.08rem }
 .stats dd { letter-spacing: -.065em; font-size: clamp(4.75rem,7.8vw,7.35rem); line-height: 1; margin-right: .05em }
 .text-link { display: inline-block; text-decoration: underline; text-decoration-color: #ffffff63; text-underline-offset: .3em; text-decoration-thickness: 1px }
-.build { margin-top: 1.5rem; font-size: 1.05rem }
+.build { margin-top: 1.9rem }
+.warning { max-width: 34em; margin-bottom: 1.1rem }
 .requirements > div { padding: 1.2rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 28% 1fr; gap: 1rem }
 .requirements > div:first-child { padding-top: .4rem }
 .requirements dt { color: var(--muted) }
