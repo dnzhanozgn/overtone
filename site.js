@@ -39,7 +39,7 @@ function setLanguage(lang) {
   document.documentElement.lang = lang;
   translations.forEach(update => update(tr));
   document.title = tr ? 'Overtone Pilot — Ableton Live için ses mühendisin' : titleEN;
-  description.content = tr ? 'Ableton Live 12 Suite için açık kaynaklı miks, mastering ve aranjman asistanı. Planı gör, onayla ve sonucu dinle.' : descriptionEN;
+  description.content = tr ? 'Ableton Live 11 ve 12 Suite için açık kaynaklı miks, mastering ve aranjman asistanı. Planı gör, onayla ve sonucu dinle.' : descriptionEN;
   guide.href = guideEN + (tr ? '#türkçe' : '');
   all('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 }
