@@ -2,6 +2,8 @@
 
 const one = (query) => document.querySelector(query);
 const all = (query) => document.querySelectorAll(query);
+// index.html asks for the files with ?v=…, so a new page never runs with old cached files.
+const version = new URL(document.currentScript.src).search;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
 // The page remains usable even when the intro is skipped or JavaScript is disabled.
@@ -58,7 +60,7 @@ function setLanguage(lang) {
   wanted = lang;
   if (texts[lang]) return showLanguage(lang);
   const script = document.createElement('script');
-  script.src = './lang/' + lang + '.js';
+  script.src = './lang/' + lang + '.js' + version;
   script.onerror = () => {
     script.remove();
     if (lang === wanted) picker.value = wanted = document.documentElement.lang;
