@@ -7,7 +7,7 @@ overtoneText('ko', {
   "Contribute": "참여하기",
   "Language": "언어",
   "Menu": "메뉴",
-  "Early version, in active testing": "초기 버전, 테스트 진행 중",
+  "New: now works with Live 11": "새 소식: 이제 Live 11도 지원합니다",
   "The sound engineer": "바로 옆에 있는",
   "sitting next to you.": "사운드 엔지니어.",
   "Pilot helps you mix, master and arrange in Ableton Live 11 and 12 Suite and waits for your approval before making a change.": "Pilot은 Ableton Live 11 및 12 Suite에서 믹싱, 마스터링, 편곡을 돕고, 승인하기 전에는 아무것도 바꾸지 않습니다.",

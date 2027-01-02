@@ -7,7 +7,7 @@ overtoneText('ja', {
   "Contribute": "参加する",
   "Language": "言語",
   "Menu": "メニュー",
-  "Early version, in active testing": "初期バージョン、テスト中",
+  "New: now works with Live 11": "新着：Live 11 にも対応しました",
   "The sound engineer": "となりに座る",
   "sitting next to you.": "サウンドエンジニア。",
   "Pilot helps you mix, master and arrange in Ableton Live 11 and 12 Suite and waits for your approval before making a change.": "Pilot は Ableton Live 11 / 12 Suite でのミックス、マスタリング、アレンジを手伝います。あなたが承認するまで、何も変更しません。",

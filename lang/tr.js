@@ -7,7 +7,7 @@ overtoneText('tr', {
   "Contribute": "Katkı ver",
   "Language": "Dil",
   "Menu": "Menü",
-  "Early version, in active testing": "Erken sürüm, testler sürüyor",
+  "New: now works with Live 11": "Yeni: Artık Live 11’de de çalışıyor",
   "The sound engineer": "Yanı başındaki",
   "sitting next to you.": "ses mühendisi.",
   "Pilot helps you mix, master and arrange in Ableton Live 11 and 12 Suite and waits for your approval before making a change.": "Pilot, Ableton Live 11 ve 12 Suite’te miks, mastering ve aranjman için bir plan çıkarır ve yalnızca sen onaylayınca uygular.",

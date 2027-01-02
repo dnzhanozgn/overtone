@@ -7,7 +7,7 @@ overtoneText('zh-CN', {
   "Contribute": "参与贡献",
   "Language": "语言",
   "Menu": "菜单",
-  "Early version, in active testing": "早期版本，正在测试",
+  "New: now works with Live 11": "新消息：现已支持 Live 11",
   "The sound engineer": "坐在你身边的",
   "sitting next to you.": "音频工程师。",
   "Pilot helps you mix, master and arrange in Ableton Live 11 and 12 Suite and waits for your approval before making a change.": "Pilot 帮你在 Ableton Live 11 和 12 Suite 中混音、做母带和编曲，未经你批准不会做任何更改。",

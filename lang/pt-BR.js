@@ -7,7 +7,7 @@ overtoneText('pt-BR', {
   "Contribute": "Contribuir",
   "Language": "Idioma",
   "Menu": "Menu",
-  "Early version, in active testing": "Versão inicial, em testes",
+  "New: now works with Live 11": "Novo: agora também no Live 11",
   "The sound engineer": "O engenheiro de som",
   "sitting next to you.": "sentado ao seu lado.",
   "Pilot helps you mix, master and arrange in Ableton Live 11 and 12 Suite and waits for your approval before making a change.": "O Pilot ajuda você a mixar, masterizar e arranjar no Ableton Live 11 e 12 Suite, e espera sua aprovação antes de mudar qualquer coisa.",
