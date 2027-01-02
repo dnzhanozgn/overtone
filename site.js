@@ -156,8 +156,9 @@ function replay() {
   void demo.offsetWidth;
   demo.classList.add('talk');
 }
-all('[data-ask]').forEach(button => button.addEventListener('click', () => {
-  all('[data-ask]').forEach(b => b.setAttribute('aria-pressed', b === button));
+const asks = [...all('[data-ask]')];
+function show(button) {
+  asks.forEach(b => b.setAttribute('aria-pressed', b === button));
   scenes.forEach(scene => {
     const on = scene.dataset.scene === button.dataset.ask;
     scene.classList.toggle('on', on);
@@ -165,9 +166,11 @@ all('[data-ask]').forEach(button => button.addEventListener('click', () => {
     if (on && scene.dataset.state) scene.dataset.state = 'ready';
   });
   replay();
-}));
+}
+asks.forEach(button => button.addEventListener('click', () => { hush(); show(button); }));
 scenes.forEach(scene => scene.addEventListener('click', event => {
   const action = event.target.dataset.do;
+  if (action) hush();
   if (action === 'apply' && scene.dataset.state !== 'applying') {
     scene.dataset.state = 'applying';
     setTimeout(() => {
@@ -177,10 +180,48 @@ scenes.forEach(scene => scene.addEventListener('click', event => {
     }, motion.matches ? 0 : 1150);
   }
   if (action === 'undo') {
+    const focused = document.activeElement === event.target;
     scene.dataset.state = 'undone';
-    scene.querySelector('[data-do=apply]').focus({ preventScroll: true });
+    if (focused) scene.querySelector('[data-do=apply]').focus({ preventScroll: true });
   }
 }));
+
+// Talking, played out with the example's own words. The visitor's microphone is never used.
+const composer = one('.composer');
+const [listening, example] = all('.hears b');
+let voiceTimer = 0, finishVoice = null;
+function hush() {
+  clearTimeout(voiceTimer);
+  finishVoice = null;
+  delete composer.dataset.voice;
+  listening.hidden = true;
+  example.textContent = '';
+}
+// What someone would say next: approve the open plan, take it back, or ask for something else.
+function nextWords() {
+  const scene = one('.scene.on');
+  const press = name => { const button = scene.querySelector(`[data-do=${name}]`); return [button, () => button.click()]; };
+  if (scene.dataset.state === 'ready') return press('apply');
+  if (scene.dataset.state === 'applied') return press('undo');
+  const next = asks[(scenes.indexOf(scene) + 1) % asks.length];
+  return [one(`[data-scene=${next.dataset.ask}] .bubble`), () => show(next)];
+}
+one('.speak').addEventListener('click', () => {
+  if (finishVoice) return finishVoice();
+  if (composer.dataset.voice || one('.scene.on').dataset.state === 'applying') return;
+  composer.dataset.voice = 'listening';
+  listening.hidden = false;
+  finishVoice = () => {
+    clearTimeout(voiceTimer);
+    finishVoice = null;
+    const [words, act] = nextWords();
+    composer.dataset.voice = 'heard';
+    listening.hidden = true;
+    example.textContent = words.textContent;
+    voiceTimer = setTimeout(() => { hush(); act(); }, 1100);
+  };
+  voiceTimer = setTimeout(() => finishVoice(), 1700);
+});
 
 // Before and after, drawn at the same loudness.
 {

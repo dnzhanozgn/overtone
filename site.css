@@ -206,7 +206,18 @@ h3,.faq summary { line-height: 1.25; letter-spacing: -.024em; font-weight: 450; 
 .scene[data-state=applying] [data-do=apply] { opacity: .5; pointer-events: none }
 .button.small { min-height: 2.75rem; padding: .55rem 1.35rem; font-size: .97rem }
 .composer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100% - 2rem,48.5rem); margin: 0 auto 1.1rem; padding: .7rem .8rem .7rem 1.35rem; border-radius: 1.5rem; border: 1px solid #ffffff2b; background: linear-gradient(180deg,#ffffff14,#ffffff0a); color: #a8a8a8 }
-.composer svg { flex: none; width: 1.35rem; margin-left: auto }
+.words { flex: 1; min-width: 0; display: grid; align-items: center; line-height: 1.4 }
+.hint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }
+.words > * { grid-area: 1/1; min-width: 0; transition: opacity .3s }
+.hears { color: #fff; opacity: 0 }
+.hears b { display: block; font-weight: 400; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.composer[data-voice] .hint { opacity: 0 }
+.composer[data-voice] .hears { opacity: 1 }
+.speak { flex: none; position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -.25rem -.5rem -.25rem 0; border-radius: 50%; border: 2px solid transparent }
+.speak svg { width: 1.35rem }
+.speak::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid #f31a98; opacity: 0; pointer-events: none }
+[data-voice=listening] .speak { background: linear-gradient(165deg,#3a3a3a,#272727) padding-box,var(--accent) border-box }
+[data-voice=listening] .speak::after { animation: breathe 1.2s ease-out infinite }
 .composer i { flex: none; position: relative; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #ffffff1c; box-shadow: inset 0 0 0 1px #ffffff24 }
 .composer i::before,.composer i::after { content: ""; position: absolute; left: calc(50% - .7px); top: 29%; width: 1.5px; height: 42%; background: #fff }
 .composer i::after { left: calc(50% - 4.5px); width: 8px; height: 8px; background: none; border: solid #fff; border-width: 1.5px 0 0 1.5px; transform: rotate(45deg) }
@@ -247,7 +258,7 @@ h3,.faq summary { line-height: 1.25; letter-spacing: -.024em; font-weight: 450; 
 .tile .hot { background: var(--accent) }
 /* Talking to Pilot. Decorative: the page never opens a microphone. */
 .tile.full > :first-child { flex: 0 0 52%; margin: 0 }
-.talk { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: 1.5rem 1.3rem }
+.spoken { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: 1.5rem 1.3rem }
 .mic { position: relative; display: grid; place-items: center; width: 4.6rem; height: 4.6rem; border-radius: 50%; border: 2px solid transparent; background: linear-gradient(165deg,#3a3a3a,#272727) padding-box,var(--accent) border-box }
 .mic::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid #f31a98; opacity: 0; animation: breathe 2.4s ease-out infinite }
 .mic svg { width: 1.9rem }
@@ -352,6 +363,7 @@ footer p { margin-top: 1.3rem; font-size: .86rem; color: var(--fine) }
   a:hover,nav a:hover,summary:hover,.faq summary:hover { color: #fff; text-decoration-color: currentColor }
   .button:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 80px #fff1, 0 8px 24px #0002 }
   .languages:hover { background-color: #ffffff14 }
+  .speak:hover { background-color: #ffffff17 }
   .asks button:hover,.ab-pick button:hover,.play:hover,.sound:hover { color: #fff; background-color: #ffffff17 }
   .tile:hover::before { opacity: 1 }
   .mono-link:hover { transform: translateY(-3px) }
@@ -430,7 +442,8 @@ footer p { margin-top: 1.3rem; font-size: .86rem; color: var(--fine) }
   .bubble { max-width: 92% }
   .answer { font-size: 1.01rem }
   .plan { padding: 1.15rem }
-  .composer { width: calc(100% - 1.4rem); margin-bottom: .7rem; font-size: .93rem; padding-left: 1.1rem }
+  .composer { width: calc(100% - 1.4rem); margin-bottom: .7rem; font-size: .93rem; padding-left: 1.1rem; gap: .45rem }
+  .speak { margin-right: -.2rem }
   .steps,.thirds,.setup { grid-template-columns: 1fr; gap: 2.1rem }
   .tile,.tile.wide,.tile.half { grid-column: span 6 }
   .tile > :first-child { height: 9.5rem; margin-bottom: 1.5rem }
