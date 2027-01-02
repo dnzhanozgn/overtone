@@ -70,7 +70,7 @@ overtoneText('es', {
   "New parts when you ask": "Partes nuevas si las pides",
   "Pilot writes the part as MIDI. With Suno connected, it can generate real audio instead.": "Pilot escribe la parte en MIDI. Con Suno conectado, también puede generar audio real.",
   "The handbook is open": "El manual, siempre abierto",
-  "Pilot looks things up in 39 built-in guides on mixing, mastering, genres and Live. Add your own books and it searches those too.": "Pilot consulta 39 guías incluidas sobre mezcla, mastering, géneros y Live. Si añades tus propios libros, también busca en ellos.",
+  "Pilot looks things up in 49 built-in guides on mixing, mastering, genres and Live. Add your own books and it searches those too.": "Pilot consulta 49 guías incluidas sobre mezcla, mastering, géneros y Live. Si añades tus propios libros, también busca en ellos.",
   "You stay in control.": "Tú tienes el control.",
   "Pilot waits for you to approve the plan. Locked tracks stay untouched.": "Pilot espera a que apruebes el plan. Las pistas bloqueadas no se tocan.",
   "Know what you can undo": "Sabes qué puedes deshacer",

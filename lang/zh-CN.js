@@ -70,7 +70,7 @@ overtoneText('zh-CN', {
   "New parts when you ask": "需要时写新声部",
   "Pilot writes the part as MIDI. With Suno connected, it can generate real audio instead.": "Pilot 会把声部写成 MIDI。连接 Suno 后，也可以改为生成真实音频。",
   "The handbook is open": "手册随时翻开",
-  "Pilot looks things up in 39 built-in guides on mixing, mastering, genres and Live. Add your own books and it searches those too.": "Pilot 会查阅 39 份内置指南，涵盖混音、母带、曲风和 Live。加入你自己的书，它也会一并搜索。",
+  "Pilot looks things up in 49 built-in guides on mixing, mastering, genres and Live. Add your own books and it searches those too.": "Pilot 会查阅 49 份内置指南，涵盖混音、母带、曲风和 Live。加入你自己的书，它也会一并搜索。",
   "You stay in control.": "一切由你决定。",
   "Pilot waits for you to approve the plan. Locked tracks stay untouched.": "Pilot 会等你批准计划。锁定的轨道不会被改动。",
   "Know what you can undo": "清楚哪些可以撤销",

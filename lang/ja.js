@@ -70,7 +70,7 @@ overtoneText('ja', {
   "New parts when you ask": "頼めば新しいパートも",
   "Pilot writes the part as MIDI. With Suno connected, it can generate real audio instead.": "パートは MIDI で書きます。Suno を接続すれば、代わりに実際のオーディオを生成できます。",
   "The handbook is open": "ハンドブックはいつも手元に",
-  "Pilot looks things up in 39 built-in guides on mixing, mastering, genres and Live. Add your own books and it searches those too.": "ミックス、マスタリング、ジャンル、Live に関する39の内蔵ガイドを参照します。自分の本を追加すれば、そこも検索します。",
+  "Pilot looks things up in 49 built-in guides on mixing, mastering, genres and Live. Add your own books and it searches those too.": "ミックス、マスタリング、ジャンル、Live に関する49の内蔵ガイドを参照します。自分の本を追加すれば、そこも検索します。",
   "You stay in control.": "決めるのはあなたです。",
   "Pilot waits for you to approve the plan. Locked tracks stay untouched.": "Pilot はプランの承認を待ちます。ロックしたトラックには触れません。",
   "Know what you can undo": "元に戻せる範囲がわかる",

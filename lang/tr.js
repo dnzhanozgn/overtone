@@ -70,7 +70,7 @@ overtoneText('tr', {
   "New parts when you ask": "İstersen yeni partiler yazar",
   "Pilot writes the part as MIDI. With Suno connected, it can generate real audio instead.": "Pilot partiyi MIDI olarak yazar. Suno bağlıysa onun yerine gerçek ses de üretebilir.",
   "The handbook is open": "Kitaplar elinin altında",
-  "Pilot looks things up in 39 built-in guides on mixing, mastering, genres and Live. Add your own books and it searches those too.": "Pilot; miks, mastering, türler ve Live üzerine 39 hazır kılavuza bakar. Kendi kitaplarını eklersen onlarda da arar.",
+  "Pilot looks things up in 49 built-in guides on mixing, mastering, genres and Live. Add your own books and it searches those too.": "Pilot; miks, mastering, türler ve Live üzerine 49 hazır kılavuza bakar. Kendi kitaplarını eklersen onlarda da arar.",
   "You stay in control.": "Kontrol sende.",
   "Pilot waits for you to approve the plan. Locked tracks stay untouched.": "Planı sen onaylamadan Pilot değişiklik yapmaz. Kilitlediğin kanallara dokunmaz.",
   "Know what you can undo": "Geri alabileceğin adımlar belli",
