@@ -75,7 +75,7 @@
   <main id="main">
     <section class="hero" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="status"><i aria-hidden="true"></i><span data-t>New: now works with Live 11</span></p>
+        <p class="status"><i aria-hidden="true"></i><span data-t>New: you can talk to Pilot</span></p>
         <h1 id="headline"><span data-t>The sound engineer</span> <span data-t>sitting next to you.</span></h1>
         <p class="lede" data-t>Pilot helps you mix, master and arrange in Ableton Live 11 and 12 Suite and waits for your approval before making a change.</p>
         <div class="actions">
@@ -168,7 +168,7 @@
               </div>
             </div>
           </div>
-          <div class="composer" aria-hidden="true"><span data-t>What do you hear, what should change?</span><i></i></div>
+          <div class="composer" aria-hidden="true"><span data-t>What do you hear, what should change?</span><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3ZM6 11.5a6 6 0 0 0 12 0M12 17.5v3"/></svg><i></i></div>
         </div>
         <p class="fine" data-t>An example conversation. What Pilot says depends on your project.</p>
       </div>
@@ -218,6 +218,17 @@
           <h3 data-t>Arrange with your clips</h3>
           <p data-t>Pilot copies, moves and mutes your own clips to shape intros, builds, drops and endings.</p>
         </article>
+        <article class="tile full glass reveal">
+          <div class="talk" aria-hidden="true">
+            <span class="mic"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3ZM6 11.5a6 6 0 0 0 12 0M12 17.5v3"/></svg></span>
+            <span class="voice"><i style="--h:24%;--d:0"></i><i style="--h:87%;--d:7"></i><i style="--h:53%;--d:3"></i><i style="--h:85%;--d:10"></i><i style="--h:67%;--d:6"></i><i style="--h:43%;--d:2"></i><i style="--h:30%;--d:9"></i><i style="--h:28%;--d:5"></i><i style="--h:75%;--d:1"></i><i style="--h:40%;--d:8"></i><i style="--h:93%;--d:4"></i><i style="--h:66%;--d:0"></i><i style="--h:59%;--d:7"></i><i style="--h:47%;--d:3"></i><i style="--h:25%;--d:10"></i><i style="--h:58%;--d:6"></i><i style="--h:28%;--d:2"></i><i style="--h:94%;--d:9"></i><i style="--h:58%;--d:5"></i><i style="--h:75%;--d:1"></i><i style="--h:58%;--d:8"></i><i style="--h:32%;--d:4"></i><i style="--h:38%;--d:0"></i><i style="--h:28%;--d:7"></i><i style="--h:88%;--d:3"></i><i style="--h:47%;--d:10"></i><i style="--h:88%;--d:6"></i><i style="--h:63%;--d:2"></i><i style="--h:46%;--d:9"></i><i style="--h:29%;--d:5"></i><i style="--h:30%;--d:1"></i><i style="--h:75%;--d:8"></i><i style="--h:34%;--d:4"></i><i style="--h:96%;--d:0"></i><i style="--h:60%;--d:7"></i><i style="--h:62%;--d:3"></i><i style="--h:45%;--d:10"></i><i style="--h:26%;--d:6"></i><i style="--h:58%;--d:2"></i><i style="--h:25%;--d:9"></i></span>
+            <span class="said"><b data-t>Make room for the kick</b><b data-t>Apply the plan</b><b data-t>Undo</b></span>
+          </div>
+          <div>
+            <h3 data-t>Just say it</h3>
+            <p data-t>Press the microphone and talk. Pilot sends your message when you go quiet. You can say “undo”, or approve a plan by voice if it’s the only one open and every step can be undone. Needs a Gemini key.</p>
+          </div>
+        </article>
         <article class="tile half glass reveal">
           <div class="roll" aria-hidden="true">
             <i style="--r:5;--c:1;--s:3"></i><i style="--r:3;--c:1;--s:3"></i><i style="--r:1;--c:2;--s:2"></i><i style="--r:4;--c:5;--s:3"></i><i style="--r:2;--c:5;--s:4" class="hot"></i><i style="--r:5;--c:9;--s:3"></i><i style="--r:3;--c:10;--s:2"></i><i style="--r:1;--c:10;--s:3"></i><i style="--r:4;--c:13;--s:4"></i><i style="--r:2;--c:14;--s:3"></i>
@@ -247,7 +258,7 @@
         <article>
           <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 16h3M10 10v12M15 5v22M20 11v10M25 8v16"/></svg>
           <h3 data-t>Know where the audio goes</h3>
-          <p data-t>Listening uses a temporary recording track and needs no separate approval. Pilot sends a mono copy to Google only when listening with Gemini connected. Claude never receives audio.</p>
+          <p data-t>Listening uses a temporary recording track and needs no separate approval. With Gemini connected, Google receives a mono copy of what Pilot listens to, and your voice when you press the microphone. Claude never receives audio.</p>
         </article>
         <article>
           <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="6" y="14" width="20" height="13" rx="3"/><path d="M10.5 14v-4a5.5 5.5 0 0 1 11 0v4M16 19v3"/></svg>
@@ -308,7 +319,7 @@
           <div><dt data-t>OS</dt><dd data-t>Windows 10 or 11, x64</dd></div>
           <div><dt>DAW</dt><dd><span data-t>Ableton Live 11 or 12 Suite</span><small data-t>Works with Live 11. Some features need Live 12.</small><a class="text-link live11" href="https://github.com/dnzhanozgn/overtonepilot#live-11" data-t>Which ones?</a></dd></div>
           <div><dt data-t>API key</dt><dd data-t>Your own Claude API key</dd></div>
-          <div><dt data-t>Optional</dt><dd><span data-t>Gemini API key for listening</span><br><span data-t>Suno Pro or Premier for audio generation</span></dd></div>
+          <div><dt data-t>Optional</dt><dd><span data-t>Gemini API key for listening and voice control</span><br><span data-t>Suno Pro or Premier for audio generation</span></dd></div>
         </dl>
       </div>
       <div class="columns reveal needs" id="questions">
@@ -348,7 +359,7 @@
         </div>
         <a class="text-link email" href="mailto:contact@beyondiqlabs.com">contact@beyondiqlabs.com</a>
         <dl class="stats">
-          <div><dt data-t>Automated tests</dt><dd>403</dd></div>
+          <div><dt data-t>Automated tests</dt><dd>416</dd></div>
           <div><dt data-t>Engineering guides</dt><dd>39</dd></div>
           <div><dt data-t>Interface languages</dt><dd>11</dd></div>
         </dl>
