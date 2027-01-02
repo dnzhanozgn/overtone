@@ -159,53 +159,56 @@ h3,.faq summary { line-height: 1.25; letter-spacing: -.024em; font-weight: 450; 
 .intro .lead { max-width: 46ch; text-wrap: pretty }
 
 /* The example conversation, drawn like the app itself. */
-.demo { margin-top: clamp(2.6rem,4.4vw,4rem) }
-.asks { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.3rem }
-.asks button,.ab-pick button { padding: .62rem 1.15rem; border-radius: 3rem; color: var(--muted); font-size: 1rem; line-height: 1.35; letter-spacing: -.012em; background: #ffffff08; box-shadow: inset 0 0 0 1px #ffffff1c }
+.demo { margin-top: clamp(2.2rem,3.6vw,3.2rem); display: grid; grid-template-columns: minmax(11rem,15rem) minmax(0,46rem); justify-content: space-between; column-gap: clamp(1.5rem,3vw,3rem) }
+.demo > .window,.demo > .fine { grid-column: 2 }
+.asks { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding-top: .35rem }
+.asks button,.ab-pick button { padding: .5rem 1rem; border-radius: 3rem; color: var(--muted); font-size: .94rem; line-height: 1.35; text-align: left; letter-spacing: -.012em; background: #ffffff08; box-shadow: inset 0 0 0 1px #ffffff1c }
 .asks [aria-pressed=true],.ab-pick [aria-pressed=true] { color: #fff; background: #ffffff1a; box-shadow: inset 0 0 0 1px #ffffff42 }
-.window { position: relative; overflow: hidden; border-radius: 1.35rem; border: 1px solid #ffffff26; background: radial-gradient(60% 17rem at 12% 3.5rem,#ff810018,transparent),radial-gradient(60% 17rem at 92% 3.5rem,#8b0df922,transparent),#1b1b1b; box-shadow: 0 40px 90px -24px #0009, 0 6px 24px #0003 }
-.window-bar { display: flex; align-items: center; gap: .8rem; height: 3.5rem; padding-inline: 1.35rem; background: #1a1a1a; font-size: .98rem; position: relative }
-.window-bar::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent) }
+.window { position: relative; overflow: hidden; border-radius: 1.1rem; border: 1px solid #ffffff1f; background: radial-gradient(60% 13rem at 12% 2.8rem,#ff810012,transparent),radial-gradient(60% 13rem at 92% 2.8rem,#8b0df91a,transparent),#1b1b1b; box-shadow: 0 28px 64px -24px #0008, 0 4px 16px #0002; font-size: .95rem }
+.window-bar { display: flex; align-items: center; gap: .65rem; height: 2.8rem; padding-inline: 1.05rem; background: #1a1a1a; font-size: .88rem; position: relative }
+.window-bar img { width: 19px }
+.window-bar::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--accent) }
 .window-bar b { font-weight: 500 }
-.tempo { margin-left: auto; display: flex; align-items: center; gap: .6rem; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums }
-.tempo i { width: 6px; height: 6px; border-radius: 50%; background: #fff }
-.chrome { display: flex; align-items: center; gap: 1.2rem; margin-left: 1rem; color: #ccc }
-.chrome i { width: 11px; height: 11px; border: 1.2px solid }
-.chrome i:first-child { height: 0; border-width: 1.2px 0 0 }
+.tempo { margin-left: auto; display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums }
+.tempo i { width: 5px; height: 5px; border-radius: 50%; background: #fff }
+.chrome { display: flex; align-items: center; gap: .95rem; margin-left: .7rem; color: #b5b5b5 }
+.chrome i { width: 9px; height: 9px; border: 1px solid }
+.chrome i:first-child { height: 0; border-width: 1px 0 0 }
 .chrome i:last-child { border: 0; background: linear-gradient(45deg,transparent 46%,currentColor 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,currentColor 46% 54%,transparent 54%) }
-.scenes { display: grid; width: min(100% - 2.6rem,46rem); margin: 1.9rem auto 1.6rem }
+.scenes { display: grid; width: min(100% - 2.4rem,38rem); margin: 1.4rem auto 1.2rem }
 .scene { grid-area: 1/1; display: flex; flex-direction: column; visibility: hidden }
 .scene.on { visibility: visible }
-.bubble { align-self: flex-end; max-width: min(85%,31rem); padding: .72rem 1.15rem; border-radius: 1.25rem; background: linear-gradient(180deg,#ffffff1f,#ffffff12); line-height: 1.5 }
-.answer { display: grid; margin-top: 1.5rem; line-height: 1.62; font-size: 1.05rem }
+.bubble { align-self: flex-end; max-width: min(85%,25rem); padding: .55rem .95rem; border-radius: 1.05rem; background: linear-gradient(180deg,#ffffff1f,#ffffff12); line-height: 1.5 }
+.answer { display: grid; margin-top: 1.1rem; line-height: 1.58 }
 .answer > * { grid-area: 1/1 }
-.reply p + p { margin-top: .95rem }
+.reply p + p { margin-top: .75rem }
 .thinking { display: flex; gap: .4rem; padding-top: .6rem; opacity: 0 }
 .thinking i { width: 6px; height: 6px; border-radius: 50%; background: #cfcfcf }
-.plan { margin-top: 1.5rem; padding: 1.35rem 1.45rem 1.45rem; border-radius: 1.2rem; border: 1px solid #ffffff1f; background: linear-gradient(180deg,#ffffff14,#ffffff0a) }
+.plan { margin-top: 1.1rem; padding: 1rem 1.1rem 1.1rem; border-radius: 1rem; border: 1px solid #ffffff1a; background: linear-gradient(180deg,#ffffff14,#ffffff0a) }
 .plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem }
-.plan h3 { font-size: 1.13rem; font-weight: 600; letter-spacing: -.012em }
-.plan-head span { color: var(--muted); font-size: .9rem; white-space: nowrap }
-.plan ol { list-style: none; margin: 1.1rem 0 0; padding: 0; counter-reset: step }
+.plan h3 { font-size: 1rem; font-weight: 600; letter-spacing: -.012em }
+.plan-head span { color: var(--muted); font-size: .85rem; white-space: nowrap }
+.plan ol { list-style: none; margin: .8rem 0 0; padding: 0; counter-reset: step }
 .plan li { position: relative; padding: 0 2rem 0 0; counter-increment: step }
-.plan li + li { margin-top: .8rem }
+.plan li + li { margin-top: .55rem }
 .plan li b { display: block; font-weight: 450 }
 .plan li b::before { content: counter(step) ". " }
-.plan li small { color: var(--muted); font-size: .9rem }
-.plan li::after { content: ""; position: absolute; right: .35rem; top: .35rem; width: 6px; height: 12px; border: solid #fff; border-width: 0 1.7px 1.7px 0; transform: rotate(42deg) scale(.5); opacity: 0; transition: opacity .3s, transform .45s cubic-bezier(.2,1.7,.5,1) }
+.plan li small { display: block; color: var(--muted); font-size: .87rem; line-height: 1.45 }
+.plan li::after { content: ""; position: absolute; right: .35rem; top: .35rem; width: 5px; height: 10px; border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(42deg) scale(.5); opacity: 0; transition: opacity .3s, transform .45s cubic-bezier(.2,1.7,.5,1) }
 .scene:is([data-state=applying],[data-state=applied]) li::after { opacity: 1; transform: rotate(42deg) }
 .scene:is([data-state=applying],[data-state=applied]) li:nth-child(2)::after { transition-delay: .32s }
 .scene:is([data-state=applying],[data-state=applied]) li:nth-child(3)::after { transition-delay: .64s }
 .scene:not([data-state=applied]) .plan-head .if-applied,.scene:not([data-state=undone]) .plan-head .if-undone { display: none }
-.notes { display: grid; margin-top: 1.1rem; line-height: 1.5 }
+.notes { display: grid; margin-top: .8rem; line-height: 1.5 }
 .notes p { grid-area: 1/1; transition: opacity .45s, transform .45s, visibility .45s }
 .scene:not([data-state=applied]) .notes .if-applied,.scene:not([data-state=undone]) .notes .if-undone { visibility: hidden; opacity: 0; transform: translateY(5px) }
-.choices { display: grid; justify-items: start; margin-top: 1rem }
+.choices { display: grid; justify-items: start; margin-top: .75rem }
+.choices .button { min-height: 2.4rem; padding: .4rem 1.1rem; font-size: .9rem }
 .choices button { grid-area: 1/1; transition: opacity .35s, transform .25s, box-shadow .25s }
 .scene:not([data-state=applied]) [data-do=undo],.scene[data-state=applied] [data-do=apply] { visibility: hidden; opacity: 0 }
 .scene[data-state=applying] [data-do=apply] { opacity: .5; pointer-events: none }
 .button.small { min-height: 2.75rem; padding: .55rem 1.35rem; font-size: .97rem }
-.composer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100% - 2rem,48.5rem); margin: 0 auto 1.1rem; padding: .7rem .8rem .7rem 1.35rem; border-radius: 1.5rem; border: 1px solid #ffffff2b; background: linear-gradient(180deg,#ffffff14,#ffffff0a); color: #a8a8a8 }
+.composer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100% - 1.6rem,40rem); margin: 0 auto .85rem; padding: .45rem .55rem .45rem 1.05rem; border-radius: 1.25rem; border: 1px solid #ffffff24; background: linear-gradient(180deg,#ffffff14,#ffffff0a); color: #a8a8a8 }
 .words { flex: 1; min-width: 0; display: grid; align-items: center; line-height: 1.4 }
 .hint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }
 .words > * { grid-area: 1/1; min-width: 0; transition: opacity .3s }
@@ -214,14 +217,14 @@ h3,.faq summary { line-height: 1.25; letter-spacing: -.024em; font-weight: 450; 
 .composer[data-voice] .hint { opacity: 0 }
 .composer[data-voice] .hears { opacity: 1 }
 .speak { flex: none; position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -.25rem -.5rem -.25rem 0; border-radius: 50%; border: 2px solid transparent }
-.speak svg { width: 1.35rem }
+.speak svg { width: 1.2rem }
 .speak::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid #f31a98; opacity: 0; pointer-events: none }
 [data-voice=listening] .speak { background: linear-gradient(165deg,#3a3a3a,#272727) padding-box,var(--accent) border-box }
 [data-voice=listening] .speak::after { animation: breathe 1.2s ease-out infinite }
-.composer i { flex: none; position: relative; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #ffffff1c; box-shadow: inset 0 0 0 1px #ffffff24 }
+.composer i { flex: none; position: relative; width: 1.95rem; height: 1.95rem; border-radius: 50%; background: #ffffff1c; box-shadow: inset 0 0 0 1px #ffffff24 }
 .composer i::before,.composer i::after { content: ""; position: absolute; left: calc(50% - .7px); top: 29%; width: 1.5px; height: 42%; background: #fff }
 .composer i::after { left: calc(50% - 4.5px); width: 8px; height: 8px; background: none; border: solid #fff; border-width: 1.5px 0 0 1.5px; transform: rotate(45deg) }
-.demo > .fine { margin-top: 1.1rem }
+.demo > .fine { margin-top: .9rem; font-size: .88rem }
 .demo.talk .on > :is(.bubble,.plan),.demo.talk .on .reply { animation: rise .7s cubic-bezier(.2,.65,.3,1) both }
 .demo.talk .on .thinking { animation: think 1.25s .55s both }
 .demo.talk .on .thinking i { animation: blink .8s ease-in-out infinite alternate }
@@ -234,57 +237,60 @@ h3,.faq summary { line-height: 1.25; letter-spacing: -.024em; font-weight: 450; 
 @keyframes blink { from { opacity: .25 } }
 .steps { list-style: none; padding: 0; margin: clamp(3rem,5vw,4.6rem) 0 0; display: grid; grid-template-columns: repeat(4,1fr); gap: 2.4rem }
 .steps p,.thirds p,.setup p { margin-top: .6rem; font-size: 1.04rem }
+.steps h3 { font-size: 1.15rem }
+.steps p { margin-top: .4rem; font-size: .97rem; line-height: 1.53 }
 
 /* What Pilot can do */
-.tiles { display: grid; grid-template-columns: repeat(6,1fr); gap: 1.1rem; margin-top: clamp(2.4rem,4vw,3.6rem) }
-.tile { grid-column: span 2; display: flex; flex-direction: column; padding: clamp(1.5rem,2.3vw,2.1rem); position: relative; overflow: hidden }
+.tiles { display: grid; grid-template-columns: repeat(6,1fr); gap: .9rem; margin-top: clamp(2rem,3.2vw,2.8rem) }
+.tile { grid-column: span 2; display: flex; flex-direction: column; padding: 1.35rem 1.4rem 1.4rem; position: relative; overflow: hidden; border-radius: 1.35rem; border-color: #ffffff1a }
 .tile.wide { grid-column: span 4 }
 .tile.half { grid-column: span 3 }
-.tile.full { grid-column: 1/-1; flex-direction: row; align-items: center; gap: clamp(1.8rem,4vw,3.5rem) }
-.tile > :first-child { height: 11.5rem; margin-bottom: 1.9rem; flex: none }
-.tile p { margin-top: .6rem; max-width: 46ch; font-size: 1.05rem }
+.tile.full { grid-column: 1/-1; flex-direction: row; align-items: center; gap: clamp(1.5rem,3vw,2.6rem) }
+.tile > :first-child { height: 7.5rem; margin-bottom: 1.25rem; flex: none }
+.tile h3 { font-size: 1.12rem; letter-spacing: -.016em }
+.tile p { margin-top: .35rem; max-width: 50ch; font-size: .96rem; line-height: 1.52 }
 .tile::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(22rem at var(--x,50%) var(--y,0),#ffffff12,transparent 70%) }
 .eq { width: 100%; fill: none }
 .eq .grid { stroke: #ffffff12 }
 .eq .under { fill: #ffffff10 }
-.eq .curve { stroke: url(#spectrum); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; transition: stroke-dashoffset 1.9s .25s cubic-bezier(.5,.1,.2,1) }
+.eq .curve { stroke: url(#spectrum); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; transition: stroke-dashoffset 1.9s .25s cubic-bezier(.5,.1,.2,1) }
 .eq circle { fill: #1f1f1f; stroke: #fff; stroke-width: 1.6; transition: opacity .6s 1.5s }
 .pending .curve { stroke-dashoffset: 1 }
 .pending circle { opacity: 0 }
 .tracks { display: grid; align-content: space-evenly }
-.tile .tracks p { display: grid; grid-template-columns: 4rem 1fr; align-items: center; margin: 0; max-width: none; font-size: .9rem }
-.tracks i,.page i { height: 6px; width: var(--w); border-radius: 6px; background: #ffffff2e; transform-origin: left; transition: transform 1.2s .2s cubic-bezier(.2,.65,.3,1) }
+.tile .tracks p { display: grid; grid-template-columns: 4rem 1fr; align-items: center; margin: 0; max-width: none; font-size: .84rem }
+.tracks i,.page i { height: 4px; width: var(--w); border-radius: 4px; background: #ffffff2e; transform-origin: left; transition: transform 1.2s .2s cubic-bezier(.2,.65,.3,1) }
 .pending :is(.tracks,.page) i { transform: scaleX(0) }
 .tile .hot { background: var(--accent) }
 /* Talking to Pilot. Decorative: the page never opens a microphone. */
-.tile.full > :first-child { flex: 0 0 52%; margin: 0 }
-.spoken { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: 1.5rem 1.3rem }
-.mic { position: relative; display: grid; place-items: center; width: 4.6rem; height: 4.6rem; border-radius: 50%; border: 2px solid transparent; background: linear-gradient(165deg,#3a3a3a,#272727) padding-box,var(--accent) border-box }
+.tile.full > :first-child { flex: 0 0 46%; height: auto; margin: 0 }
+.spoken { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: .9rem 1rem }
+.mic { position: relative; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 50%; border: 1.5px solid transparent; background: linear-gradient(165deg,#3a3a3a,#272727) padding-box,var(--accent) border-box }
 .mic::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid #f31a98; opacity: 0; animation: breathe 2.4s ease-out infinite }
-.mic svg { width: 1.9rem }
-.voice { display: flex; align-items: center; gap: 6px; height: 4.6rem; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg,#000 70%,transparent); mask-image: linear-gradient(90deg,#000 70%,transparent) }
-.voice i { flex: none; width: 5px; height: var(--h); border-radius: 5px; background: #ffffff5c; animation: speak 1.1s calc(var(--d)*-.27s) ease-in-out infinite alternate }
+.mic svg { width: 1.35rem }
+.voice { display: flex; align-items: center; gap: 5px; height: 2.9rem; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg,#000 70%,transparent); mask-image: linear-gradient(90deg,#000 70%,transparent) }
+.voice i { flex: none; width: 3px; height: var(--h); border-radius: 3px; background: #ffffff5c; animation: speak 1.1s calc(var(--d)*-.27s) ease-in-out infinite alternate }
 .said { grid-column: 1/-1; display: grid; justify-items: start }
-.said b { grid-area: 1/1; max-width: 100%; padding: .6rem 1.1rem; border-radius: 1.2rem; background: #ffffff17; font-size: 1.02rem; font-weight: 400; opacity: 0; animation: say 9s infinite }
+.said b { grid-area: 1/1; max-width: 100%; padding: .42rem .9rem; border-radius: 1rem; background: #ffffff14; font-size: .92rem; font-weight: 400; opacity: 0; animation: say 9s infinite }
 .said b:nth-child(2) { animation-delay: 3s }
 .said b:nth-child(3) { animation-delay: 6s }
 @keyframes breathe { 0% { opacity: .7; transform: none } 80%,100% { opacity: 0; transform: scale(1.38) } }
 @keyframes speak { from { transform: scaleY(.28) } }
 @keyframes say { 0% { opacity: 0; transform: translateY(8px) } 5%,29% { opacity: 1; transform: none } 33.3%,100% { opacity: 0; transform: translateY(-5px) } }
-.page { display: grid; align-content: center; gap: 1.05rem; padding-inline: .2rem }
+.page { display: grid; align-content: center; gap: .8rem; padding-inline: .2rem }
 .page i:nth-child(2) { transition-delay: .3s }
 .page i:nth-child(3) { transition-delay: .6s; transition-duration: 1.6s }
 .page i:nth-child(4) { transition-delay: .4s }
 .page i:nth-child(5) { transition-delay: .5s }
 .ab { display: flex; flex-direction: column; justify-content: space-between }
-.ab .bars { flex: 1; display: flex; align-items: center; gap: 3px; margin-bottom: 1rem; min-height: 0 }
+.ab .bars { flex: 1; display: flex; align-items: center; gap: 3px; margin-bottom: .7rem; min-height: 0 }
 .bars i { flex: 1; height: calc(var(--a)*100%); border-radius: 3px; background: #ffffff5c; transition: height .6s cubic-bezier(.3,.8,.3,1), background-color .5s }
 .ab.b .bars i { height: calc(var(--b)*100%); background: color-mix(in srgb,#ff8100 var(--o),color-mix(in srgb,#f31a98 var(--p),#8b0df9)) }
 .ab-pick { display: flex; flex-wrap: wrap; gap: .45rem }
-.ab-pick button { font-size: .9rem; padding: .45rem .9rem }
-.lanes,.roll { display: grid; grid-template-columns: repeat(18,1fr); grid-template-rows: repeat(4,1fr); gap: .5rem 3px; padding-block: .5rem }
-.roll { grid-template-columns: repeat(17,1fr); grid-template-rows: repeat(5,1fr); gap: .75rem 3px; background: repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px 25%) }
-.lanes i,.roll i { grid-row: var(--r); grid-column: var(--c)/span var(--s); border-radius: 5px; background: #ffffff29; box-shadow: inset 0 1px #ffffff1c; transition: transform 1.15s cubic-bezier(.3,.75,.2,1) calc(var(--d,0)*.16s + .15s), opacity .7s calc(var(--d,0)*.16s + .15s) }
+.ab-pick button { font-size: .85rem; padding: .32rem .8rem }
+.lanes,.roll { display: grid; grid-template-columns: repeat(18,1fr); grid-template-rows: repeat(4,1fr); gap: .4rem 3px; padding-block: .25rem }
+.roll { grid-template-columns: repeat(17,1fr); grid-template-rows: repeat(5,1fr); gap: .5rem 3px; background: repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px 25%) }
+.lanes i,.roll i { grid-row: var(--r); grid-column: var(--c)/span var(--s); border-radius: 4px; background: #ffffff29; box-shadow: inset 0 1px #ffffff1c; transition: transform 1.15s cubic-bezier(.3,.75,.2,1) calc(var(--d,0)*.16s + .15s), opacity .7s calc(var(--d,0)*.16s + .15s) }
 .pending .lanes i { transform: translateX(calc(var(--d)*-70%)); opacity: 0 }
 .roll i { transition-delay: calc(var(--c)*.06s) }
 .pending .roll i { opacity: 0; transform: translateY(6px) }
@@ -368,6 +374,20 @@ footer p { margin-top: 1.3rem; font-size: .86rem; color: var(--fine) }
   .tile:hover::before { opacity: 1 }
   .mono-link:hover { transform: translateY(-3px) }
 }
+/* Heading and choices on the left, the conversation on the right. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 56.01rem) {
+    #how { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,42rem); grid-template-rows: auto auto 1fr auto; column-gap: clamp(2rem,4.5vw,4rem) }
+    #how > .intro { grid-area: 1/1; position: relative; z-index: 1 }
+    #how > .intro h2 { font-size: clamp(2.5rem,3.9vw,3.4rem) }
+    #how > .intro .lead { font-size: clamp(1.05rem,1.35vw,1.2rem) }
+    #how > .demo { grid-area: 1/1/5/-1; grid-template: subgrid/subgrid; column-gap: inherit; margin: 0 }
+    .demo > .asks { grid-area: 2/1; padding-top: 1.9rem }
+    .demo > .window { grid-area: 1/2/4/3 }
+    .demo > .fine { grid-area: 4/2 }
+    #how > .steps { grid-column: 1/-1 }
+  }
+}
 @media (max-width: 64rem) {
   :root { --gutter: 4.5vw }
   nav { gap: 1.3rem }
@@ -399,6 +419,8 @@ footer p { margin-top: 1.3rem; font-size: .86rem; color: var(--fine) }
   .requirements dt { font-size: .9rem }
   .stats dt { font-size: 1rem }
   .steps { grid-template-columns: 1fr 1fr }
+  .demo { display: block }
+  .asks { flex-flow: row wrap; padding-top: 0; margin-bottom: 1.1rem }
   .tile,.tile.wide,.tile.half { grid-column: span 3 }
   .tile.wide { grid-column: span 6 }
   .tile.full { gap: 1.8rem }
@@ -434,20 +456,20 @@ footer p { margin-top: 1.3rem; font-size: .86rem; color: var(--fine) }
   .glass { border-radius: 1.55rem }
   .intro .lead { max-width: none }
   .asks { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1*var(--gutter)); padding: 2px var(--gutter); scrollbar-width: none }
-  .asks button { white-space: nowrap; flex: none; font-size: .95rem }
-  .window-bar { padding-inline: 1rem; height: 3.2rem; gap: .6rem; font-size: .93rem }
+  .asks button { white-space: nowrap; flex: none }
+  .window-bar { padding-inline: .95rem }
   .chrome { display: none }
-  .tempo { font-size: .82rem }
-  .scenes { width: calc(100% - 2rem); margin-block: 1.4rem }
+  .scenes { width: calc(100% - 1.8rem); margin-block: 1.15rem }
   .bubble { max-width: 92% }
-  .answer { font-size: 1.01rem }
-  .plan { padding: 1.15rem }
-  .composer { width: calc(100% - 1.4rem); margin-bottom: .7rem; font-size: .93rem; padding-left: 1.1rem; gap: .45rem }
+  .plan { padding: .95rem }
+  .choices .button { min-height: 2.75rem }
+  .composer { width: calc(100% - 1.4rem); margin-bottom: .7rem; font-size: .92rem; padding-left: 1rem; gap: .45rem }
   .speak { margin-right: -.2rem }
   .steps,.thirds,.setup { grid-template-columns: 1fr; gap: 2.1rem }
   .tile,.tile.wide,.tile.half { grid-column: span 6 }
-  .tile > :first-child { height: 9.5rem; margin-bottom: 1.5rem }
-  .tile.full { flex-direction: column; align-items: stretch; gap: 1.5rem }
+  .tile { border-radius: 1.25rem; padding: 1.2rem 1.25rem 1.3rem }
+  .tile > :first-child { height: 6.75rem; margin-bottom: 1.1rem }
+  .tile.full { flex-direction: column; align-items: stretch; gap: 1.1rem }
   .tile.full > :first-child { flex-basis: auto; height: auto; margin: 0 }
   .thirds svg { margin-bottom: .9rem }
   .setup li::before { font-size: 2.7rem; margin-bottom: .8rem }
